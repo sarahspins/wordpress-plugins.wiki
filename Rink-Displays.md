@@ -1,0 +1,86 @@
+# Rink Displays
+
+Rink Displays provides operational screen pages and a public schedule calendar. It requires Dash Connector.
+
+## Admin menu
+
+Open **Displays** for:
+
+- Schedule Display
+- Participants Display
+- Video for Screens
+- Pricing Page
+- Public Skating Rules Page
+- Shortcodes
+
+Administrators control all settings. Editors have limited operational access to approved media and refresh controls.
+
+## Timezone
+
+Set **Display Time Zone** to the rink's local timezone. Schedule parsing, current-day logic, labels, scheduled media, and Connector automation use this value. America/Chicago is the default.
+
+## Schedule Display
+
+1. Configure titles, rink labels, colors, refresh timing, and qualifying event keywords.
+2. Choose banner media with the Media Library or enter an external URL.
+3. Choose image/video type manually only when detection is wrong.
+4. Add **[rink_schedule_display]** to a dedicated page.
+5. Use **Update Video Now** to signal open screens to reload.
+
+Scheduled banner entries use local date/time in 15-minute increments. Each remains active until the next scheduled entry. Open screens detect changes within about 30 seconds.
+
+The last successful same-day schedule remains visible during refresh or temporary failure.
+
+## Participants Display
+
+1. Configure event keywords, colors, logo, fallback video, and banner.
+2. Add **[rink_participants_display rink="gold"]** or use silver.
+3. Test current and next qualifying sessions.
+4. Confirm registrant totals, full wording, public notes, and locker rooms.
+
+Media fields use the Media Library with manual URLs supported.
+
+## Public schedule calendar
+
+Add **[rink_schedule_calendar]**. The alias **[rink_schedule_list]** is also supported.
+
+Features include Day/Week views, date and rink controls, Gold/Silver lanes, combined simultaneous events, session-type filtering, cached weekly data, and optional registration links.
+
+Settings control:
+
+- Default view
+- Calendar registration links
+- Session Type selector
+- Event color strength
+- Titles and rink labels
+- Refresh interval
+
+Current and next weeks are cached and warmed. A stale copy remains available while background refresh runs.
+
+## Full-screen media pages
+
+- **[video_for_screens]**: main screen video
+- **[pricing_page]**: pricing video
+- **[public_skating_rules_page]**: rules video
+
+Use the Media Library video picker or external URL. Each page has independent automatic/manual refresh behavior. Scheduled Video for Screens entries use 15-minute increments and remain active until superseded.
+
+## Screen deployment
+
+- Use a dedicated WordPress page with only the shortcode.
+- Hide theme headers/footers if the screen must be full-browser.
+- Open the public URL on the display device.
+- Allow muted autoplay.
+- Test at the real screen resolution.
+- Keep the device clock and timezone correct.
+- After changing media, use the page's refresh control and confirm within about 30 seconds.
+
+## If a display is blank
+
+1. Check Dash Connector Status.
+2. Confirm the shortcode and page are published.
+3. Confirm the facility/rink setting.
+4. Verify timezone.
+5. Temporarily test without cache.
+6. Confirm browser autoplay and network access.
+7. Keep the prior schedule visible while checking the latest refresh error.
