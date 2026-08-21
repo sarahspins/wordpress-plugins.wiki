@@ -1,0 +1,53 @@
+# Updates and Releases
+
+Dash Connector supplies the shared updater for the plugins and Productions Theme.
+
+## WordPress configuration
+
+1. Create a fine-grained GitHub personal access token limited to the wordpress-plugins repository.
+2. Grant read-only **Contents** access.
+3. In WordPress, open **Dash Connector → Settings → Private GitHub Updates**.
+4. Save the token.
+5. Open **Dash Connector → Check GitHub Releases**.
+6. WordPress checks the release manifest and redirects to **Dashboard → Updates**.
+7. Install available updates normally.
+
+Use the minimum token permissions. Never place the token in a page, screenshot, issue, wiki, source file, or support message.
+
+## Release contents
+
+A suite release contains correctly rooted ZIP files plus **ice-field-updates.json**. WordPress uses the manifest to compare installed versions and obtain authenticated download URLs.
+
+## Recommended update order
+
+When several dependent plugins update together:
+
+1. Dash Connector
+2. Programming
+3. Productions
+4. Rink Displays
+5. Productions Theme
+
+Keep all components from the same suite release together when possible.
+
+## Before updating
+
+- Back up database and wp-content.
+- Confirm the site can reach GitHub.
+- Record current versions.
+- Review release notes.
+- Prefer staging for changes affecting imports, public registration, or displays.
+
+## After updating
+
+- Confirm Plugins/Themes shows the expected version.
+- Test Connector Status.
+- Open one Programming catalog.
+- Test one Production page and Participant Hub.
+- Test each active Display shortcode.
+- Confirm scheduled tasks and timezone.
+- Check for PHP errors and cache issues.
+
+## Publishing a maintainer release
+
+The repository workflow **Publish WordPress release** packages all components and generates the manifest. Run it after the intended PR is merged and versions/changelogs are correct. Verify the workflow succeeds and the expected ZIP plus manifest appear in the latest GitHub Release.
