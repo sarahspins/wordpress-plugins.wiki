@@ -31,21 +31,57 @@ Use **Dash Connector → Object Explorer** to inspect records and relationships.
 
 ## Event Assignment
 
-Use **Dash Connector → Event Assignment** for roster-only schedule events.
+Use **Dash Connector → Event Assignment** for guarded monthly and single-event assignment, capacity, and naming corrections.
 
 ### Standard Monthly Update
 
-This handles Open Freestyle, Stick & Puck, and Private Hockey Coaches Ice.
+The monthly preview handles four recurring session groups:
+
+| Session | Default capacity | Automation |
+| --- | ---: | --- |
+| Open Freestyle | 20 | Eligible when site automation is enabled |
+| Stick & Puck | 25 | Eligible when site automation is enabled |
+| Private Hockey Coaches Ice | 25 | Eligible when site automation is enabled |
+| Public Skating | 250 | Manual preview and confirmation only |
+
+1. Choose a month and select **Prepare All 4**.
+2. Review the proposed destination, assignment changes, capacity corrections, and name differences.
+3. Select only the groups to change. Public Skating begins unchecked.
+4. To normalize titles, enable **Standardize event name** and review each old → new name. Public Skating defaults to **Public Skating**.
+5. Confirm the summary.
+6. Keep the progress window open until completion.
+7. Review updated, skipped, and failed results.
+
+The Connector requires a unique destination, checks that data has not changed since preview, and verifies every Dash write.
+
+### Public Skating rules
+
+Public Skating uses Dash event type **10**. For a complete single-event search, set Event Type ID to 10 and leave **Event name contains** blank so variants such as “Public Ice Skating” and “Public Skating Session” are included.
+
+- Standard event name: **Public Skating**
+- Standard capacity: **250**
+- 2026 destinations: Level **#207**, Teams **#564–571**
+- 2027 destinations: Level **#208**, Teams **#572–577**
+- Public Skating remains excluded from hourly and **Current + Next Month** automation.
+- Team **#13** and other ordinary event type 10 assignments may be corrected.
+- Teams **#117, #118, #218–221, #328, and #329** are permanently protected special-event teams.
+- Any event type 10 title longer than **22 characters** is treated as themed/special and permanently protected.
+- Protected events are omitted from both preview paths and rejected again by the update endpoint. Future themed-event team IDs do not need to be added manually.
+
+A 22-character title remains eligible; protection begins at 23 characters. The title-length rule affects only event type 10.
+
+### Single Event Type or Capacity Repair
+
+Use the lower workflow for a focused search or exception:
 
 1. Choose a month.
-2. Search for events.
-3. Review proposed destination classes and capacities.
-4. Select only the groups to change.
-5. Confirm.
-6. Keep the progress window open until completion.
-7. Review assigned, reassigned, updated, skipped, and failed results.
+2. Set Event Type ID, an optional name filter, and whether assigned events are included.
+3. Choose a destination when changing assignments.
+4. Enter a capacity and/or event name. Event type 10 automatically suggests capacity 250 and name Public Skating.
+5. Review already-assigned events whose capacity or name differs.
+6. Select and confirm the exact events.
 
-The Connector requires a unique destination and verifies each write. It will not silently apply an ambiguous match.
+Leaving the name filter blank is important when standardizing inconsistent titles. The new name field controls the replacement value; the search-name field only limits which source events are found.
 
 ### Automated checks
 
