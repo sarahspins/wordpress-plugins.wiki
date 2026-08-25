@@ -115,7 +115,7 @@ Automation is disabled by default.
 - It inspects the current and following month.
 - It repairs Team assignment and capacity for all four standard session types. Public Skating names are also standardized automatically; the other three names are preserved.
 - The rink timezone comes from Displays when available, otherwise WordPress timezone is used.
-- It makes the previous completed month's recurring-session Teams inactive so empty registration cards stop appearing online. Levels and events are not changed by visibility cleanup.
+- It makes the previous completed month's recurring-session Teams inactive **and turns off Online Registration (`online_signup`)** so empty registration cards stop appearing online. Both settings are verified after the update; Levels and events are not changed by visibility cleanup.
 - Optional notification addresses can be entered beside the automation setting. Email is sent only when a scheduled run actually changes events.
 - Last-run status and manual **Current + Next Month** are on Event Assignment.
 
