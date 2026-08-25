@@ -18,6 +18,16 @@ Use the minimum token permissions. Never place the token in a page, screenshot, 
 
 A suite release contains correctly rooted ZIP files plus **ice-field-updates.json**. WordPress uses the manifest to compare installed versions and obtain authenticated download URLs.
 
+Latest published suite: **suite-9**
+
+| Component | Version |
+| --- | ---: |
+| Dash Connector | 1.6.10 |
+| Programming | 1.9.1.16 |
+| Productions | 3.7.1 |
+| Rink Displays | 2.7.9 |
+| Productions Theme | 1.6.7 |
+
 ## Recommended update order
 
 When several dependent plugins update together:
@@ -48,7 +58,7 @@ Keep all components from the same suite release together when possible.
 - Confirm scheduled tasks and timezone.
 - Check for PHP errors and cache issues.
 
-For Dash Connector 1.6.9 or later, also confirm the desired automatic-summary email recipients, then review **Dash Connector → Update History** after the first scheduled event change.
+For Dash Connector 1.6.10 or later, also confirm the desired automatic-summary email recipients, review **Dash Connector → Update History** after the first scheduled event change, and verify completed-month cleanup turns off both Team Active status and Online Registration.
 
 ## Publishing a maintainer release
 

@@ -1,5 +1,9 @@
 # Troubleshooting
 
+## Completed monthly Teams still appear online
+
+An inactive Team can remain visible in Dash Customer Portal when Online Registration is still enabled. In Object Explorer, inspect the Team and confirm both `inactive` is `1` and `online_signup` is `false`. Dash Connector 1.6.10 verifies both fields during Completed Monthly Visibility cleanup; rerun the preview to repair Teams left in the older half-cleaned state.
+
 ## Start with scope
 
 Determine whether the problem affects:

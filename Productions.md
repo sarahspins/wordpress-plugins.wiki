@@ -72,6 +72,10 @@ People are private operational records. Groups belong to Divisions and Productio
 
 “Handed to mail service” means WordPress accepted the email. Delivery and open status require a compatible authenticated email provider.
 
+Messages can include up to five Media Library attachments, with a 10 MB per-file and 20 MB combined limit. Configure the reusable sender name, reply-to address, accent color, and footer under Communication settings; sender and reply-to may still be overridden for an individual message.
+
+Use **Retry failed** only after reviewing a completed send. It retries failed recipient handoffs without resending to recipients WordPress already accepted. Authenticated mail-provider integrations may add delivery, bounce, and open events to history; Productions never infers those outcomes from `wp_mail()` alone.
+
 ## Public and participant content
 
 Published Production URLs render the Participant Hub for that exact Production. Notices, Important Dates, resources, contacts, artwork, registration, and countdown are scoped to that Production. Use an explicit production_id in shortcodes when embedding a non-current Production elsewhere.

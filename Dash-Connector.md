@@ -127,6 +127,18 @@ Open **Dash Connector → Update History** to review the newest 500 verified eve
 
 Manual Event Assignment remains available for paused events.
 
+### Completed Monthly Visibility
+
+Use **Completed Monthly Visibility** on Event Assignment to remove empty completed-month cards from Dash Customer Portal search results.
+
+1. Choose a completed month.
+2. Leave **Include this month and all previous months** unchecked to inspect only that month, or enable it to treat the selected month as a cutoff and include every matching earlier monthly Team.
+3. Select **Preview Completed Month**. Previewing does not change Dash.
+4. Review each uniquely matched Open Freestyle, Stick & Puck, Private Hockey Coaches Ice, and Public Skating Team.
+5. Select the Teams to change and confirm the progress overlay.
+
+Cleanup sets `inactive = 1` and `online_signup = false`, then verifies both values. It changes only Teams; Levels and events remain untouched. Protected Public Skating Teams remain excluded.
+
 ## GitHub updates
 
 See [Updates and Releases](Updates-and-Releases). Connector supplies the shared updater for all suite plugins and the theme.
