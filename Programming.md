@@ -65,9 +65,31 @@ Automatic registration state:
 
 Seasons can be Draft, Upcoming, Current, Completed, or Archived. Multiple Seasons can be Current.
 
+## Automatic updates for imported Seasons
+
+Edit a Season that already has a Dash Season ID and enable **Keep up to date automatically**. Programming checks that Season once daily, at approximately 4:15 a.m. in the WordPress site timezone.
+
+The daily sync:
+
+- Runs only while the Dash registration window is open.
+- Imports newly added eligible class offerings.
+- Refreshes the same protected Dash facts as a manual sync.
+- Preserves publication state, classifications, Program Groups, ordering, registration links, and local presentation by default.
+- Skips Seasons whose registration is closed, has not opened, or has no reliable registration dates.
+- Records completion and warnings in **Programming → Activity Log**.
+
+Two additional per-Season options are off by default:
+
+- **Update Season, Level, and class names automatically from Dash**
+- **Update Season, Level, and class descriptions automatically from Dash**
+
+Description updates use the protected source comparison. If WordPress copy was edited locally after adopting the Dash description, automatic sync leaves it alone.
+
 ## Public catalog
 
 Add **[if_programming]** or **[if_programs]** to a Shortcode block. Filter by Sport, Format, Category, Group, Level, Season, or Status. See [Shortcode Reference](Shortcode-Reference).
+
+A Season whose registration has closed remains in chronological position while at least one dated class occurrence is still upcoming. Once every dated offering in an older Season has passed, that Season disappears automatically. Seasons with uncertain or incomplete event dates remain visible rather than being hidden speculatively.
 
 ## Camps
 
