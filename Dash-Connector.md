@@ -37,32 +37,55 @@ Use **Dash Connector → Event Assignment** for guarded monthly and single-event
 
 The monthly preview handles four recurring session groups:
 
-| Session | Default capacity | Automation |
-| --- | ---: | --- |
-| Open Freestyle | 20 | Eligible when site automation is enabled |
-| Stick & Puck | 25 | Eligible when site automation is enabled |
-| Private Hockey Coaches Ice | 25 | Eligible when site automation is enabled |
-| Public Skating | 250 | Manual preview and confirmation only |
+| Session | Matching rule | Default capacity | Automatic naming | Special protection |
+| --- | --- | ---: | --- | --- |
+| Open Freestyle | Event name contains **Open Freestyle** | 20 | No; existing event names are preserved | None |
+| Stick & Puck | Event name contains **Stick & Puck** | 25 | No; existing event names are preserved | None |
+| Private Hockey Coaches Ice | Event name contains **Private Hockey Coaches Ice** | 25 | No; existing event names are preserved | None |
+| Public Skating | Dash event type **10** | 250 | Yes; standard name is **Public Skating** | Protected Teams and themed titles are excluded |
 
 1. Choose a month and select **Prepare All 4**.
 2. Review the proposed destination, assignment changes, capacity corrections, and name differences.
-3. Select only the groups to change. Public Skating begins unchecked.
-4. To normalize titles, enable **Standardize event name** and review each old → new name. Public Skating defaults to **Public Skating**.
+3. Select only the groups to change.
+4. To normalize titles manually, enable **Standardize event name** and review each old → new name. Public Skating naming is standardized automatically; the other three session types preserve their existing names unless you explicitly enable renaming in a manual preview.
 5. Confirm the summary.
 6. Keep the progress window open until completion.
 7. Review updated, skipped, and failed results.
 
 The Connector requires a unique destination, checks that data has not changed since preview, and verifies every Dash write.
 
-### Public Skating rules
+### Open Freestyle defaults
+
+- Matching name: **Open Freestyle**
+- Standard capacity: **20**
+- Monthly destination: the unique active Team matching Open Freestyle and the selected month
+- Automatic checks may repair Team assignment and capacity.
+- Automatic checks preserve the existing event title.
+
+### Stick & Puck defaults
+
+- Matching name: **Stick & Puck**
+- Standard capacity: **25**
+- Monthly destination: the unique active Team matching Stick & Puck and the selected month
+- Automatic checks may repair Team assignment and capacity.
+- Automatic checks preserve the existing event title.
+
+### Private Hockey Coaches Ice defaults
+
+- Matching name: **Private Hockey Coaches Ice**
+- Standard capacity: **25**
+- Monthly destination: the unique active Team matching Private Hockey Coaches Ice and the selected month
+- Automatic checks may repair Team assignment and capacity.
+- Automatic checks preserve the existing event title.
+
+### Public Skating defaults and protections
 
 Public Skating uses Dash event type **10**. For a complete single-event search, set Event Type ID to 10 and leave **Event name contains** blank so variants such as “Public Ice Skating” and “Public Skating Session” are included.
 
 - Standard event name: **Public Skating**
 - Standard capacity: **250**
-- 2026 destinations: Level **#207**, Teams **#564–571**
-- 2027 destinations: Level **#208**, Teams **#572–577**
-- Public Skating remains excluded from hourly and **Current + Next Month** automation.
+- Destination rule: the unique active Level named **{year} Public Skating** and Team named **{month} {year}**. Season names are informational and may be changed without breaking matching.
+- Public Skating participates in hourly and **Current + Next Month** automation.
 - Team **#13** and other ordinary event type 10 assignments may be corrected.
 - Teams **#117, #118, #218–221, #328, and #329** are permanently protected special-event teams.
 - Any event type 10 title longer than **22 characters** is treated as themed/special and permanently protected.
@@ -90,8 +113,19 @@ Automation is disabled by default.
 - Enable it on only one WordPress website.
 - It runs hourly from 5:45 AM through 6:45 PM in the rink timezone.
 - It inspects the current and following month.
+- It repairs Team assignment and capacity for all four standard session types. Public Skating names are also standardized automatically; the other three names are preserved.
 - The rink timezone comes from Displays when available, otherwise WordPress timezone is used.
+- It makes the previous completed month's recurring-session Teams inactive so empty registration cards stop appearing online. Levels and events are not changed by visibility cleanup.
+- Optional notification addresses can be entered beside the automation setting. Email is sent only when a scheduled run actually changes events.
 - Last-run status and manual **Current + Next Month** are on Event Assignment.
+
+### Automatic Update History and Undo
+
+Open **Dash Connector → Update History** to review the newest 500 verified event changes made by scheduled runs. Each row records the event, time, session group, and before/after Team, capacity, and name.
+
+**Undo & prevent repeat** first confirms that the live Dash event still exactly matches the recorded automatic result. If someone or a later process changed the event, Undo refuses to overwrite that newer work. A successful Undo restores the recorded previous state, verifies it, and pauses future automatic corrections for that event. Use **Resume automation** when the exception is no longer needed.
+
+Manual Event Assignment remains available for paused events.
 
 ## GitHub updates
 

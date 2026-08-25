@@ -48,6 +48,8 @@ Keep all components from the same suite release together when possible.
 - Confirm scheduled tasks and timezone.
 - Check for PHP errors and cache issues.
 
+For Dash Connector 1.6.9 or later, also confirm the desired automatic-summary email recipients, then review **Dash Connector → Update History** after the first scheduled event change.
+
 ## Publishing a maintainer release
 
 The repository workflow **Publish WordPress release** packages all components and generates the manifest. Run it after the intended PR is merged and versions/changelogs are correct. Verify the workflow succeeds and the expected ZIP plus manifest appear in the latest GitHub Release.
