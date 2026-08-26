@@ -117,11 +117,12 @@ Automation is disabled by default.
 - The rink timezone comes from Displays when available, otherwise WordPress timezone is used.
 - It makes the previous completed month's recurring-session Teams inactive **and turns off Online Registration (`online_signup`)** so empty registration cards stop appearing online. Both settings are verified after the update; Levels and events are not changed by visibility cleanup.
 - Optional notification addresses can be entered beside the automation setting. Email is sent only when a scheduled run actually changes events.
+- Automatic-update recipients are configured separately from Ice Cut Schedule and Schedule Gaps recipients. A blank automatic-update recipient list skips the message and records no email attempt.
 - Last-run status and manual **Current + Next Month** are on Event Assignment.
 
 ### Automatic Update History and Undo
 
-Open **Dash Connector → Update History** to review the newest 500 verified event changes made by scheduled runs. Each row records the event, time, session group, and before/after Team, capacity, and name.
+Open **Dash Connector → Update History** to review the newest 500 verified event changes made by scheduled runs. Each row records the event, time, session group, and before/after Team, capacity, and name. Team ID 0 is displayed as **Unassigned**.
 
 **Undo & prevent repeat** first confirms that the live Dash event still exactly matches the recorded automatic result. If someone or a later process changed the event, Undo refuses to overwrite that newer work. A successful Undo restores the recorded previous state, verifies it, and pauses future automatic corrections for that event. Use **Resume automation** when the exception is no longer needed.
 
@@ -138,6 +139,54 @@ Use **Completed Monthly Visibility** on Event Assignment to remove empty complet
 5. Select the Teams to change and confirm the progress overlay.
 
 Cleanup sets `inactive = 1` and `online_signup = false`, then verifies both values. It changes only Teams; Levels and events remain untouched. Protected Public Skating Teams remain excluded.
+
+## Schedule Gaps and Ice Cuts
+
+Open **Dash Connector → Schedule Gaps** for a read-only review of the Gold and Silver rink schedules. The utility uses Dash resource IDs **1 and 2** only.
+
+### Manual search
+
+1. Choose a week or month.
+2. Confirm the daily search hours and minimum gap, which defaults to 45 minutes.
+3. Select **Find Schedule Gaps**.
+4. Review or print the grouped results.
+
+A schedule gap is an opening of at least the selected length **between events on the same rink and calendar day**. Time before the first event and after the final event is ignored. Overlapping events are merged into one occupied block.
+
+The utility reads the Display timezone from Rink Displays. If it is unavailable, it falls back to the WordPress timezone and then America/Chicago. This keeps reports independent of the hosting site's configured timezone.
+
+### Ice-cut detection
+
+The same search separately identifies likely resurfacing windows:
+
+- Exact 15-minute or 30-minute openings between events are listed as likely ice cuts.
+- Events named exactly **Ice maintenance** are included as scheduled ice maintenance regardless of duration.
+- Results are grouped by day and do not collapse.
+- When Gold and Silver windows overlap, the earlier-starting cut is listed first.
+- A 15-minute window paired with an overlapping 30-minute window is labeled **First cut** and **Second cut** so the longer window is serviced second.
+- Two overlapping 30-minute windows are marked as flexible order when both can be serviced sequentially.
+- Conflicting 15-minute windows are highlighted red and labeled **Overlaps Gold Rink** or **Overlaps Silver Rink**. This identifies a period that requires both resurfacing machines and two scheduled operators.
+
+First-cut and second-cut rows use distinct full-row highlighting on-screen and in email.
+
+### Weekly email reports
+
+Ice cuts and schedule gaps are sent as two independent branded HTML emails. Each report has its own enable setting, recipient list, Monday send time, and **Send Now** button.
+
+The **Ice Cut Schedule** email covers the next two weeks. It is grouped by day and orders columns as **Time, Length, Resource, Resurfacing**.
+
+The **Schedule Gaps** email contains:
+
+- **Urgent — Next Two Weeks:** every opening of 45 minutes or longer.
+- **Planning — Following Eight Weeks:** every opening of 45 minutes or longer after the urgent period.
+
+Both email templates use the supplied white Ice & Field logo, brand colors, subtle rounded corners, and the configured rink-display timezone.
+
+### Email History
+
+Open **Dash Connector → Email History** to review the newest 25 Connector email attempts. It distinguishes automatic event updates, weekly ice cuts, weekly schedule gaps, and legacy combined reports. Each entry shows recipients, subject, time, accepted/failed transport status, errors, and stored message content.
+
+**Accepted** means WordPress handed the message to the configured mail transport; it does not prove inbox delivery. If an automatic run changed events but no automatic email appears in Email History, first confirm that **Event Assignment → Email automatic event-update summaries to** contains a saved recipient.
 
 ## GitHub updates
 
