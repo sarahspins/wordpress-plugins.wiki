@@ -18,14 +18,14 @@ Use the minimum token permissions. Never place the token in a page, screenshot, 
 
 A suite release contains correctly rooted ZIP files plus **ice-field-updates.json**. WordPress uses the manifest to compare installed versions and obtain authenticated download URLs.
 
-Latest published suite: **suite-11**
+Latest published suite: **suite-13**
 
 | Component | Version |
 | --- | ---: |
-| Dash Connector | 1.7.12 |
-| Programming | 1.9.2 |
+| Dash Connector | 1.7.17 |
+| Programming | 1.9.2.4 |
 | Productions | 3.7.1 |
-| Rink Displays | 2.7.9 |
+| Rink Displays | 2.7.13 |
 | Productions Theme | 1.6.7 |
 
 ## Recommended update order

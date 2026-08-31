@@ -27,9 +27,11 @@ Set **Display Time Zone** to the rink's local timezone. Schedule parsing, curren
 4. Add **[rink_schedule_display]** to a dedicated page.
 5. Use **Update Video Now** to signal open screens to reload.
 
-Scheduled banner entries use local date/time in 15-minute increments. Each remains active until the next scheduled entry. Open screens detect changes within about 30 seconds.
+Scheduled banner entries use local date/time in 15-minute increments. Each remains active until the next scheduled entry. Open screens detect changes within about 60 seconds.
 
-The last successful same-day schedule remains visible during refresh or temporary failure.
+WordPress refreshes an atomic static JSON snapshot for today's schedule every five minutes. Display browsers read that shared file directly during normal operation, avoiding a WordPress/PHP request per screen; the AJAX route remains a self-healing fallback. The last successful same-day schedule remains visible during refresh or temporary failure.
+
+The TV layout re-evaluates the loaded schedule against the screen clock every 30 seconds. Expired rows disappear when current or upcoming events remain. The most recently ended event appears with a **PAST** badge only when the complete rink snapshot has expired.
 
 ## Participants Display
 
@@ -55,7 +57,7 @@ Settings control:
 - Titles and rink labels
 - Refresh interval
 
-Current and next weeks are cached and warmed. A stale copy remains available while background refresh runs.
+Current and next weeks are cached, written to shared static JSON, and warmed every fifteen minutes. A stale copy remains available while background refresh runs.
 
 ## Full-screen media pages
 
@@ -73,7 +75,7 @@ Use the Media Library video picker or external URL. Each page has independent au
 - Allow muted autoplay.
 - Test at the real screen resolution.
 - Keep the device clock and timezone correct.
-- After changing media, use the page's refresh control and confirm within about 30 seconds.
+- After changing media, use the page's refresh control and confirm within about 60 seconds.
 
 ## If a display is blank
 

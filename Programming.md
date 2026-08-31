@@ -27,6 +27,8 @@ Open **Programming → Season Discovery**.
 
 Use **Never Import** for irrelevant seasons. Exclusions are reversible in All Seasons.
 
+Protected Preview, **Check Changes**, and Import prepare Dash data in separate AJAX stages for Teams, Leagues, Products, registration availability, and Events. Keep the progress overlay open until it finishes. The final review or import reuses those prepared caches rather than loading the complete hierarchy in one PHP request. If a host interrupts a stage, the overlay identifies the failed collection and no import changes are made.
+
 ## Import behavior
 
 - Teams become Programs under Levels derived from parent Leagues.

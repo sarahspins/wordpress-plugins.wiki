@@ -84,6 +84,7 @@ Public Skating uses Dash event type **10**. For a complete single-event search, 
 
 - Standard event name: **Public Skating**
 - Standard capacity: **250**
+- Automatic assignment sets capacity to 250 only when the current capacity is zero or missing. Any nonzero capacity is treated as an intentional manual override and preserved.
 - Destination rule: the unique active Level named **{year} Public Skating** and Team named **{month} {year}**. Season names are informational and may be changed without breaking matching.
 - Public Skating participates in hourly and **Current + Next Month** automation.
 - Team **#13** and other ordinary event type 10 assignments may be corrected.
@@ -100,7 +101,7 @@ Use the lower workflow for a focused search or exception:
 1. Choose a month.
 2. Set Event Type ID, an optional name filter, and whether assigned events are included.
 3. Choose a destination when changing assignments.
-4. Enter a capacity and/or event name. Event type 10 automatically suggests capacity 250 and name Public Skating.
+4. Enter a capacity, event name, and/or replacement Event Type ID. Event type 10 automatically suggests capacity 250 and name Public Skating.
 5. Review already-assigned events whose capacity or name differs.
 6. Select and confirm the exact events.
 
@@ -120,11 +121,13 @@ Automation is disabled by default.
 - Automatic-update recipients are configured separately from Ice Cut Schedule and Schedule Gaps recipients. A blank automatic-update recipient list skips the message and records no email attempt.
 - Last-run status and manual **Current + Next Month** are on Event Assignment.
 
-### Automatic Update History and Undo
+### Event Update History and Undo
 
-Open **Dash Connector → Update History** to review the newest 500 verified event changes made by scheduled runs. Each row records the event, time, session group, and before/after Team, capacity, and name. Team ID 0 is displayed as **Unassigned**.
+Open **Dash Connector → Update History** to review the newest 500 verified changes made by automatic or manual Event Assignment. Each row records the event, time, source, and before/after Team, capacity, name, and Event Type when applicable. Team ID 0 is displayed as **Unassigned**; notification emails identify assigned Teams as **Name (ID)**.
 
-**Undo & prevent repeat** first confirms that the live Dash event still exactly matches the recorded automatic result. If someone or a later process changed the event, Undo refuses to overwrite that newer work. A successful Undo restores the recorded previous state, verifies it, and pauses future automatic corrections for that event. Use **Resume automation** when the exception is no longer needed.
+**Undo & prevent repeat** first confirms that the live Dash event still exactly matches the recorded result. If someone or a later process changed the event, Undo refuses to overwrite that newer work. A successful Undo restores the recorded previous state, verifies it, and pauses future automatic corrections for that event. Use **Resume automation** when the exception is no longer needed.
+
+Event searches are divided into seven-day Dash windows with smaller API pages. This bounds memory use on constrained hosts while retaining the full matching date range.
 
 Manual Event Assignment remains available for paused events.
 
