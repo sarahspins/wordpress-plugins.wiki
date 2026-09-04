@@ -22,14 +22,16 @@ Set **Display Time Zone** to the rink's local timezone. Schedule parsing, curren
 ## Schedule Display
 
 1. Configure titles, rink labels, colors, refresh timing, and qualifying event keywords.
-2. Choose banner media with the Media Library or enter an external URL.
-3. Choose image/video type manually only when detection is wrong.
+2. Under **Schedule Banner Media**, choose the current image/video, an image slideshow, or scheduled videos.
+3. Choose image/video type manually only when detection is wrong. Schedule banners are display-only and do not link to another URL.
 4. Add **[rink_schedule_display]** to a dedicated page.
 5. Use **Update Video Now** to signal open screens to reload.
 
-Scheduled banner entries use local date/time in 15-minute increments. Each remains active until the next scheduled entry. Open screens detect changes within about 60 seconds.
+Scheduled banner entries use local date/time in 15-minute increments. Each remains active until the next scheduled entry. Open screens detect changes within about 60 seconds. Superseded scheduled rows are removed after 48 hours.
 
-WordPress refreshes an atomic static JSON snapshot for today's schedule every five minutes. Display browsers read that shared file directly during normal operation, avoiding a WordPress/PHP request per screen; the AJAX route remains a self-healing fallback. The last successful same-day schedule remains visible during refresh or temporary failure.
+Image slideshows support multiple Media Library images, per-image expiration date/time, display duration, and fade, slide, or instant transitions. Expired rows are removed from settings after 48 hours. An optional per-item checkbox moves the associated Media Library attachment to Trash during cleanup; external URLs are never deleted.
+
+WordPress refreshes an atomic static JSON snapshot for today's schedule every five minutes. Display browsers read that shared file directly during normal operation, using disposable request cache-busters so browser/CDN caching cannot hold an older snapshot. The AJAX route remains a self-healing fallback. The last successful same-day schedule remains visible during refresh or temporary failure.
 
 The TV layout re-evaluates the loaded schedule against the screen clock every 30 seconds. Expired rows disappear when current or upcoming events remain. The most recently ended event appears with a **PAST** badge only when the complete rink snapshot has expired.
 
@@ -65,7 +67,7 @@ Current and next weeks are cached, written to shared static JSON, and warmed eve
 - **[pricing_page]**: pricing video
 - **[public_skating_rules_page]**: rules video
 
-Use the Media Library video picker or external URL. Each page has independent automatic/manual refresh behavior. Scheduled Video for Screens entries use 15-minute increments and remain active until superseded.
+Video for Screens can use a looping video or an expiring image slideshow. Use the Media Library picker or an external URL. Each page has independent automatic/manual refresh behavior. Scheduled Video for Screens entries use 15-minute increments and remain active until superseded; obsolete rows receive the same 48-hour cleanup described above.
 
 ## Screen deployment
 

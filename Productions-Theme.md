@@ -51,3 +51,5 @@ Use Footer Options for introduction, colors, and organization wording. Assign me
 ## Updates
 
 The theme participates in Dash Connector-managed GitHub updates. See [Updates and Releases](Updates-and-Releases).
+
+Theme CSS and JavaScript use the active theme version for cache busting, so browsers and CDNs request current assets after an update.
