@@ -35,6 +35,7 @@ Protected Preview, **Check Changes**, and Import prepare Dash data in separate A
 - A League without Teams can be a standalone registrable Level.
 - An empty Upcoming Season may be imported before offerings exist.
 - Camps import directly under the Season, sort by first event date, and show actual first-to-last event dates.
+- For every Team-based class, scheduled Events determine the displayed first and last dates when Events are available. Team dates remain the fallback. The protected preview labels Event-derived ranges and warns when the Team boundaries disagree.
 - Friday-to-Monday camps are consecutive workdays and display in days, not weeks.
 - Re-sync preserves documented local titles, descriptions, status, groups, categories, order, and manual URLs.
 - A manually entered registration URL is a protected local override.

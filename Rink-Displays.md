@@ -61,6 +61,8 @@ Settings control:
 
 Current and next weeks are cached, written to shared static JSON, and warmed every fifteen minutes. A stale copy remains available while background refresh runs.
 
+When logged in as an Editor or Administrator, use **Refresh Displayed Week** to force-rebuild the exact week currently shown in the calendar. This also works for distant future weeks and immediately refreshes the shared Day and Week payload. Public visitors do not see the control.
+
 ## Full-screen media pages
 
 - **[video_for_screens]**: main screen video
