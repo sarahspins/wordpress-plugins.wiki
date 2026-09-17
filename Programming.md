@@ -20,8 +20,8 @@ Open **Programming → Season Discovery**.
 2. Review New Seasons, Needs Re-sync, and Imported Seasons.
 3. Preview a season.
 4. Review the guessed Sport, Format, and Category.
-5. Use bulk classification controls to correct selected Season, Level, and Program rows.
-6. Active rows with an unmapped Dash Sport can be selected when Bulk Sport resolves them.
+5. Choose Sport per Team/class or standalone Level. Existing local Sports are preselected; otherwise Programming uses mapped Dash values. Individual choices take precedence over bulk Sport, allowing mixed Hockey/Figure Skating Learn to Skate Seasons.
+6. Exactly one bulk Sport can resolve otherwise unclassified rows during manual import. Bulk Sport applies to the Season but does not override individual class choices or existing parent Level Sports. Bulk Format and Category still apply to selected records.
 7. Choose draft-first or publish immediately.
 8. Import and review the records before exposing them publicly.
 
@@ -30,6 +30,12 @@ Use **Never Import** for irrelevant seasons. Exclusions are reversible in All Se
 Protected Preview, **Check Changes**, and Import prepare Dash data in separate AJAX stages for Teams, Leagues, Products, registration availability, and Events. Keep the progress overlay open until it finishes. The final review or import reuses those prepared caches rather than loading the complete hierarchy in one PHP request. If a host interrupts a stage, the overlay identifies the failed collection and no import changes are made.
 
 ## Import behavior
+
+### Daily publication of new offerings (1.9.2.8)
+
+On an imported Season, enable **Keep up to date automatically**. The existing daily check runs only while Dash registration is open. Names and descriptions remain separate opt-ins, with locally edited descriptions protected.
+
+**Publish newly discovered Levels and classes automatically** defaults on when the Dash Season name contains Learn to Skate, and off for other Seasons, including Productions. Each Season can override the default. Only newly created eligible offerings beneath published parents can publish; existing drafts, private records, and deliberately unpublished offerings retain their status. New unclassified offerings remain draft with Activity Log warnings rather than inheriting a blanket Season Sport. Production companion visibility remains independently protected.
 
 - Teams become Programs under Levels derived from parent Leagues.
 - A League without Teams can be a standalone registrable Level.

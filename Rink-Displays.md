@@ -21,6 +21,8 @@ Set **Display Time Zone** to the rink's local timezone. Schedule parsing, curren
 
 ## Schedule Display
 
+Version 2.8.19 marks participant counts with an asterisk. Immediately after **Last updated**, an inline italic note states that API processing delays can make participant counts inaccurate. This does not change count calculation, FULL indicators, or refresh timing.
+
 1. Configure titles, rink labels, colors, refresh timing, and qualifying event keywords.
 2. Under **Schedule Banner Media**, choose the current image/video, an image slideshow, or scheduled videos.
 3. Choose image/video type manually only when detection is wrong. Schedule banners are display-only and do not link to another URL.

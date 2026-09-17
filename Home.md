@@ -17,9 +17,9 @@ This wiki is the operating guide for the Ice & Field WordPress plugins and Produ
 | Component | Version | Purpose |
 | --- | ---: | --- |
 | Ice & Field Dash Connector | 1.7.22 | Shared DaySmart/Dash connection, event automation/history, completed-month visibility, data tools, and GitHub updater |
-| Ice & Field Programming | 1.9.2.7 | Seasons, levels, programs, camps, classification, registration, automatic imported-Season sync, and public catalogs |
+| Ice & Field Programming | 1.9.2.8 | Seasons, levels, programs, camps, per-class Sport, registration, guarded automatic new-offering publication, and public catalogs |
 | Ice & Field Productions | 3.7.1 | Production companions, people, groups, participant content, communications, and show data |
-| Ice & Field Rink Displays | 2.8.18 | Schedule, participant, calendar, and full-screen video/slideshow displays |
+| Ice & Field Rink Displays | 2.8.19 | Schedule, participant, calendar, and full-screen video/slideshow displays |
 | Ice & Field Productions Theme | 1.6.8 | Theme for the productions website |
 
 ## Dependency order
