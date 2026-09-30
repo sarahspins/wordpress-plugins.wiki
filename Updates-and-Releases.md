@@ -16,13 +16,13 @@ Use the minimum token permissions. Never place the token in a page, screenshot, 
 
 ## Release contents
 
-A suite release contains correctly rooted ZIP files plus **ice-field-updates.json**. WordPress uses the manifest to compare installed versions and obtain authenticated download URLs.
+A combined release contains correctly rooted ZIP files plus **ice-field-updates.json**. WordPress uses the manifest to compare installed versions and obtain authenticated download URLs.
 
-Suite releases use a simple version independent from the individual component versions. New releases begin with **Suite 1.0** using the Git tag **suite-1.0**, followed by **suite-1.1**, **suite-1.2**, and so on. A future major milestone can be selected explicitly, such as **suite-2.0**. Historical integer tags such as **suite-20** remain valid and are not renamed.
+Combined releases use a simple version independent from the individual component versions. New releases begin with **Release 1.0** using the Git tag **release-1.0**, followed by **release-1.1**, **release-1.2**, and so on. A future major milestone can be selected explicitly, such as **release-2.0**. Historical tags such as **suite-20** remain valid and are not renamed.
 
-The Dash Connector updater reads the latest release manifest, so component updates continue to use each plugin or theme's own version—for example, Rink Displays 2.8.20 inside Suite 1.0.
+The Dash Connector updater reads the latest release manifest, so component updates continue to use each plugin or theme's own version—for example, Rink Displays 2.8.20 inside Release 1.0.
 
-Latest published suite: **suite-20**
+Latest published combined release: **suite-20** (historical naming)
 
 | Component | Version |
 | --- | ---: |
@@ -42,7 +42,7 @@ When several dependent plugins update together:
 4. Rink Displays
 5. Productions Theme
 
-Keep all components from the same suite release together when possible.
+Keep all components from the same combined release together when possible.
 
 ## Before updating
 
@@ -66,4 +66,4 @@ For Dash Connector 1.7.12 or later, also confirm all three independent recipient
 
 ## Publishing a maintainer release
 
-The repository workflow **Publish WordPress release** packages all components and generates the manifest. Leave the Suite Version field blank to use the next minor release automatically, or enter a deliberate version such as **2.0** for a major milestone. Run it after the intended changes are merged and versions/changelogs are correct. Verify the workflow succeeds and the expected ZIP plus manifest appear in the latest GitHub Release.
+The repository workflow **Publish WordPress release** packages all components and generates the manifest. Leave the Release Version field blank to use the next minor release automatically, or enter a deliberate version such as **2.0** for a major milestone. Run it after the intended changes are merged and versions/changelogs are correct. Verify the workflow succeeds and the expected ZIP plus manifest appear in the latest GitHub Release.
