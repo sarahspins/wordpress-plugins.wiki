@@ -21,6 +21,18 @@ Set **Display Time Zone** to the rink's local timezone. Schedule parsing, curren
 
 ## Schedule Display
 
+Version 2.8.20 adds scheduled full-screen takeovers for the Schedule Display. During a takeover window, the normal two-rink schedule is temporarily replaced by either the current **Video for Screens** content or a separate selected video. The normal schedule returns automatically when the window ends.
+
+To schedule a takeover:
+
+1. Open **Displays → Schedule Display**.
+2. Find **Scheduled Schedule Display Takeovers**.
+3. Choose the start and end date/time. These use the configured Display Time Zone.
+4. Choose **Current Video for Screens content** to reuse that page's current video or slideshow, or choose **A separate video** and select one from the Media Library.
+5. Save the Schedule Display settings.
+
+Open schedule TVs check for the start and end transition automatically and normally switch within about 60 seconds. Editors and Administrators can manage takeover windows. If windows overlap, the active window with the latest start time is shown. An incomplete row, an end before its start, or a separate-video row without a video is ignored safely.
+
 Version 2.8.19 marks participant counts with an asterisk. Immediately after **Last updated**, an inline italic note states that API processing delays can make participant counts inaccurate. This does not change count calculation, FULL indicators, or refresh timing.
 
 1. Configure titles, rink labels, colors, refresh timing, and qualifying event keywords.
