@@ -22,14 +22,14 @@ Combined releases use a simple version independent from the individual component
 
 The Dash Connector updater reads the latest release manifest, so component updates continue to use each plugin or theme's own version—for example, Rink Displays 2.8.20 inside Release 1.0.
 
-Latest published combined release: **suite-20** (historical naming)
+Latest published combined release: **release-1.0**
 
 | Component | Version |
 | --- | ---: |
-| Dash Connector | 1.7.22 |
+| Dash Connector | 1.7.23 |
 | Programming | 1.9.2.8 |
 | Productions | 3.7.1 |
-| Rink Displays | 2.8.19 |
+| Rink Displays | 2.8.20 |
 | Productions Theme | 1.6.8 |
 
 ## Recommended update order
