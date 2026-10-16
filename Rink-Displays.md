@@ -72,6 +72,22 @@ Settings control:
 - Event color strength
 - Titles and rink labels
 - Refresh interval
+- Calendar Closure Dates
+
+Calendar status includes the weekday, date, and time of the most recent cache build, so an older cache is immediately recognizable.
+
+### Closures and facility notices
+
+Dash blackout dates are managed under **Dash Admin → Blackout Dates**, but DaySmart does not currently expose those records through the supported JSON API used by WordPress. Mirror dates under **Displays → Schedule Display → Calendar Closure Dates**, one per line:
+
+```text
+2026-11-26|Closed for Thanksgiving
+2026-12-25|Closed for Christmas
+```
+
+The Day and Week calendars show those dates as full-day closure blocks instead of blank schedules.
+
+The calendar also recognizes time-specific facility notices already scheduled as ordinary Dash events. When Gold and Silver have the same date, start time, end time, and title—and that title contains **closing**, **closed**, or **late**—the two events are combined into one facility-wide notice using the closure color scheme. Other matching two-rink events retain their normal presentation.
 
 Current and next weeks are cached, written to shared static JSON, and warmed every fifteen minutes. A stale copy remains available while background refresh runs.
 

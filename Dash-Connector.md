@@ -33,6 +33,8 @@ Use **Dash Connector → Object Explorer** to inspect records and relationships.
 
 Use **Dash Connector → Event Assignment** for guarded monthly and single-event assignment, capacity, and naming corrections.
 
+For a targeted manual repair, choose a Whole Month or Custom Date Range and optionally narrow the preview by **Day of week** and an exact **Start time**. For example, select Friday and 6:00 AM to find only Friday 6:00 AM Private Hockey Coaches Ice sessions inside the chosen range. These filters affect the preview only; nothing changes until you select events and confirm the update.
+
 ### Standard Monthly Update
 
 The monthly preview handles four recurring session groups:
