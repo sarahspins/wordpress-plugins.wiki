@@ -93,6 +93,8 @@ Current and next weeks are cached, written to shared static JSON, and warmed eve
 
 When logged in as an Editor or Administrator, use **Refresh Displayed Week** to force-rebuild the exact week currently shown in the calendar. This also works for distant future weeks and immediately refreshes the shared Day and Week payload. Public visitors do not see the control.
 
+Starting with version 2.8.23, public calendar reads deliberately omit WordPress login cookies and use a unique static-data URL for each read. This prevents a browser or the host's anonymous static-file cache from continuing to show an older week after an Editor or Administrator rebuilds it. If the static snapshot is temporarily unavailable, the public read-only fallback continues to work even when the surrounding page contains an expired WordPress nonce.
+
 ## Full-screen media pages
 
 - **[video_for_screens]**: main screen video

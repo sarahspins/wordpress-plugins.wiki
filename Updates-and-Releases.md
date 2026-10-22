@@ -20,19 +20,19 @@ A combined release contains correctly rooted ZIP files plus **ice-field-updates.
 
 Combined releases use a simple version independent from the individual component versions. New releases begin with **Release 1.0** using the Git tag **release-1.0**, followed by **release-1.1**, **release-1.2**, and so on. A future major milestone can be selected explicitly, such as **release-2.0**. Historical tags such as **suite-20** remain valid and are not renamed.
 
-The Dash Connector updater reads the latest release manifest, so component updates continue to use each plugin or theme's own version—for example, Rink Displays 2.8.22 inside Release 1.1.
+The Dash Connector updater reads the latest release manifest, so component updates continue to use each plugin or theme's own version—for example, Rink Displays 2.8.23 inside Release 1.2.
 
-Latest published combined release: **release-1.1**
+Latest published combined release: **release-1.2**
 
 | Component | Version |
 | --- | ---: |
 | Dash Connector | 1.7.25 |
 | Programming | 1.9.2.8 |
 | Productions | 3.7.1 |
-| Rink Displays | 2.8.22 |
+| Rink Displays | 2.8.23 |
 | Productions Theme | 1.6.8 |
 
-Release 1.1 adds targeted weekday/start-time filters to Connector Event Assignment, includes the Connector's stable no-op automatic-update safeguard, adds dated calendar cache status, provides full-day calendar closure entries, and combines matching two-rink closing/closed/late notices into one facility-wide calendar block.
+Release 1.2 publishes the production-tested Rink Displays 2.8.23 public-calendar refresh fix. Public visitors now request uniquely versioned weekly data without WordPress login cookies, and the read-only fallback remains available when a cached page contains an expired nonce. Dash Connector 1.7.25, Programming 1.9.2.8, Productions 3.7.1, and Productions Theme 1.6.8 are unchanged from Release 1.1.
 
 ## Recommended update order
 
