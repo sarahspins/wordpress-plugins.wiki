@@ -11,6 +11,7 @@ This wiki is the operating guide for the Ice & Field WordPress plugins and Produ
 5. Configure [Rink Displays](Rink-Displays) for schedule, participant, video, pricing, and rules screens.
 6. Use the [Productions Theme](Productions-Theme) on the dedicated productions website.
 7. Keep everything current with [Updates and Releases](Updates-and-Releases).
+8. Set up and maintain Orange Pi signage hardware with [Pi Display Nodes](Pi-Display-Nodes).
 
 ## Current components
 
@@ -54,4 +55,5 @@ Rink Displays requires Dash Connector but not Programming or Productions. The Pr
 
 - [Shortcode Reference](Shortcode-Reference)
 - [Troubleshooting](Troubleshooting)
+- [Pi Display Nodes](Pi-Display-Nodes)
 - [GitHub releases](https://github.com/sarahspins/wordpress-plugins/releases)

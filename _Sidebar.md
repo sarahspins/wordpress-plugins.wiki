@@ -6,6 +6,7 @@
 - [Programming](Programming)
 - [Productions](Productions)
 - [Rink Displays](Rink-Displays)
+- [Pi Display Nodes](Pi-Display-Nodes)
 - [Productions Theme](Productions-Theme)
 - [Shortcode Reference](Shortcode-Reference)
 - [Updates and Releases](Updates-and-Releases)
