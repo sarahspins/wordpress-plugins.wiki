@@ -43,6 +43,8 @@ Version 2.8.19 marks participant counts with an asterisk. Immediately after **La
 
 Scheduled banner entries use local date/time in 15-minute increments. Each remains active until the next scheduled entry. Open screens detect changes within about 60 seconds. Superseded scheduled rows are removed after 48 hours.
 
+Starting with version 2.8.25, the 180px lower banner spans the complete screen width. A single image or slideshow uses cover sizing inside the retained subtly rounded, translucent bordered frame. Keep essential text and logos away from an image's extreme edges because cover sizing may crop a small amount on screens with a different aspect ratio.
+
 Image slideshows support multiple Media Library images, per-image expiration date/time, display duration, and fade, slide, or instant transitions. Expired rows are removed from settings after 48 hours. An optional per-item checkbox moves the associated Media Library attachment to Trash during cleanup; external URLs are never deleted.
 
 WordPress refreshes an atomic static JSON snapshot for today's schedule every five minutes. Display browsers read that shared file directly during normal operation, using disposable request cache-busters so browser/CDN caching cannot hold an older snapshot. The AJAX route remains a self-healing fallback. The last successful same-day schedule remains visible during refresh or temporary failure.
@@ -94,6 +96,20 @@ Current and next weeks are cached, written to shared static JSON, and warmed eve
 When logged in as an Editor or Administrator, use **Refresh Displayed Week** to force-rebuild the exact week currently shown in the calendar. This also works for distant future weeks and immediately refreshes the shared Day and Week payload. Public visitors do not see the control.
 
 Starting with version 2.8.23, public calendar reads deliberately omit WordPress login cookies and use a unique static-data URL for each read. This prevents a browser or the host's anonymous static-file cache from continuing to show an older week after an Editor or Administrator rebuilds it. If the static snapshot is temporarily unavailable, the public read-only fallback continues to work even when the surrounding page contains an expired WordPress nonce.
+
+## Field availability calendar
+
+Add **[field_booking_calendar]** to a page that should show monthly field availability. It defaults to Dash resource 3.
+
+The public calendar deliberately labels every occupied block only as **Unavailable**. It does not expose the underlying booking title, customer, team, event ID, or booking relationship. Overlapping or adjacent bookings and bookings separated by less than one hour are combined; gaps of exactly one hour or longer remain visible.
+
+Supported attributes:
+
+- **resource_id**: Dash resource ID; defaults to 3.
+- **title** and **subtitle**: optional display text.
+- **scale**: calendar scale from 60 through 100.
+
+Visitors can navigate between months. Logged-in Editors and Administrators also receive a **Refresh Month** control for rebuilding the displayed month's cached data.
 
 ## Full-screen media pages
 

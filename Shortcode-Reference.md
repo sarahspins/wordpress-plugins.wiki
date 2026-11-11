@@ -57,6 +57,7 @@ When production_id is omitted, current-Production behavior is used. Use an expli
 - **[rink_participants_display rink="gold"]**: participant display; rink may be gold or silver.
 - **[rink_schedule_calendar]**: public schedule calendar. Attributes: view (day/week), title, subtitle.
 - **[rink_schedule_list]**: alias for the public calendar.
+- **[field_booking_calendar]**: monthly field-availability calendar. Attributes: resource_id (default 3), title, subtitle, and scale (60–100). Public blocks disclose only occupied times as “Unavailable.”
 - **[video_for_screens]**: selected full-screen video.
 - **[pricing_page]**: selected pricing video.
 - **[public_skating_rules_page]**: selected rules video.
