@@ -16,11 +16,29 @@ Every physical Pi receives a numbered hostname:
 
 Continue the same pattern for additional nodes. Friendly screen names such as **Lobby 1** or **Warm Room 1** are configured separately in the display controller.
 
+## Escape the tiny keyboard: switch to SSH
+
+After the Pi is connected to Wi-Fi, use its attached keyboard only long enough to open a terminal and type:
+
+```bash
+hostname -I
+```
+
+Note the first IP address shown. On the Mac, open Terminal and connect to it:
+
+```bash
+ssh display@THE_IP_ADDRESS
+```
+
+Replace `display` if a different username was chosen during Armbian setup, and replace `THE_IP_ADDRESS` with the number shown by the Pi. If SSH asks whether to trust the new computer, type `yes`, then enter the Pi user's password.
+
+Leave that Mac Terminal window open. All remaining commands in this guide can now be copied and pasted from the Mac instead of typed on the Pi's small keyboard.
+
 ## Fresh Orange Pi installation
 
 1. Write the correct Orange Pi Zero 3 Armbian Ubuntu XFCE image to the SD card.
 2. Complete the first boot, create the display user, and connect Wi-Fi.
-3. Open a terminal locally or connect over the local network with SSH.
+3. Open a terminal locally or use the SSH steps above to continue comfortably from a Mac.
 4. Install Git if the image does not already include it:
 
 ```bash
